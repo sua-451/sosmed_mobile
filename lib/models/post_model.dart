@@ -4,7 +4,6 @@ class PostFeed {
   final String handle;
   final String title;
   final String text;
-  final DateTime createdAt;
   final List<String> imageUrls;
   bool isLiked;
   int likeCount;
@@ -15,7 +14,6 @@ class PostFeed {
     required this.handle,
     this.title = '',
     required this.text,
-    required this.createdAt,
     this.imageUrls = const [],
     this.isLiked = false,
     this.likeCount = 0,

@@ -41,7 +41,8 @@ class _LoginPageState extends State<LoginPage> {
             TextField(
               controller: _handleCtrl,
               decoration: const InputDecoration(
-                labelText: 'Username (bebas)',
+                labelText: 'Username',
+                hintText: 'Enter your username',
                 border: OutlineInputBorder(),
               ),
             ),
@@ -50,7 +51,8 @@ class _LoginPageState extends State<LoginPage> {
               controller: _passCtrl,
               obscureText: true,
               decoration: const InputDecoration(
-                labelText: 'Password (bebas)',
+                labelText: 'Password',
+                hintText: 'Enter your password',
                 border: OutlineInputBorder(),
               ),
             ),

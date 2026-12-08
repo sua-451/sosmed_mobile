@@ -7,48 +7,40 @@ class FeedService {
   static final List<PostFeed> _posts = [
     PostFeed(
       id: '1',
-      authorName: 'Alice',
-      handle: 'alice.local',
-      text: 'Selamat datang di aplikasi Quiet versi offline! Semua data sekarang berasal dari seeder lokal.',
-      createdAt: DateTime.now().subtract(const Duration(minutes: 15)),
-      likeCount: 5,
+      authorName: 'UPEO Pilot',
+      handle: 'electrosphere.local',
+      title: 'Rena Hirose is not in the mood',
+      text: 'Ran into Rena during the Ace Combat 3 mission briefing and she already looked annoyed. Better take off before getting yelled at in the Electrosphere.',
+      imageUrls: ['assets/images/ac3.png'],
+      likeCount: 24,
     ),
     PostFeed(
       id: '2',
-      authorName: 'Budi Santoso',
-      handle: 'budi.local',
-      text: 'Hari ini cuaca cerah sekali, cocok untuk ngopi sambil ngoding Flutter.',
-      createdAt: DateTime.now().subtract(const Duration(hours: 1)),
-      likeCount: 12,
+      authorName: 'New Eridu Fanclub',
+      handle: 'astrayao.local',
+      title: 'Astra Yao looking gorgeous as always!',
+      text: 'Astra Yao in ZZZ is unreal. Time to save every single Polychrome for her banner!',
+      imageUrls: ['assets/images/astra.png'],
+      likeCount: 89,
     ),
     PostFeed(
       id: '3',
-      authorName: 'Citra',
-      handle: 'citra.local',
-      text: 'Tips produktif: bagi tugas besar menjadi langkah-langkah kecil agar lebih mudah diselesaikan.',
-      createdAt: DateTime.now().subtract(const Duration(hours: 3)),
-      likeCount: 8,
+      authorName: 'True Flat Earth Society 999',
+      handle: 'hidden.truth.local',
+      title: 'OPEN YOUR EYES!!',
+      text: 'The Earth is flat bro, the ocean doesn\'t even spill!! Join our VIP inner circle today for only \$50 to get your official anti-gravity certificate and edge-of-the-world map!!',
+      imageUrls: ['assets/images/flat.jpeg'],
+      likeCount: 2,
     ),
     PostFeed(
       id: '4',
-      authorName: 'Dimas Pratama',
-      handle: 'dimas.local',
-      text: 'Baru selesai baca buku tentang arsitektur perangkat lunak. Sangat direkomendasikan!',
-      createdAt: DateTime.now().subtract(const Duration(days: 1)),
-      likeCount: 3,
+      authorName: 'Ex-VP Gaming',
+      handle: 'gibran.gg.local',
+      title: 'Early Retirement, Time to Push Rank',
+      text: 'After officially stepping down as vice president, finally have enough free time to squad up and clear the gaming backlog.',
+      imageUrls: ['assets/images/gibran.webp'],
+      likeCount: 45,
     ),
-    // TEMPLATE DATA AWAL DENGAN GAMBAR (isi sendiri sesuai kebutuhan):
-    // PostFeed(
-    //   id: '5',
-    //   authorName: 'Nama Penulis',
-    //   handle: 'username.local',
-    //   title: 'Judul Postingan',
-    //   text: 'Isi teks postingan di sini...',
-    //   createdAt: DateTime.now().subtract(const Duration(days: 2)),
-    //   imageUrls: ['assets/images/nama_gambar.jpg'],
-    //   likeCount: 0,
-    //   isLiked: false,
-    // ),
   ];
 
   bool login(String identifier, String appPassword) {
@@ -65,9 +57,7 @@ class FeedService {
   }
 
   List<PostFeed> fetchFollowingTimeLine() {
-    final sorted = List<PostFeed>.from(_posts);
-    sorted.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    return sorted;
+    return List<PostFeed>.from(_posts);
   }
 
   void addPost({
@@ -92,7 +82,6 @@ class FeedService {
         handle: handle,
         title: trimmedTitle,
         text: trimmedText,
-        createdAt: DateTime.now(),
         imageUrls: trimmedImage.isNotEmpty ? [trimmedImage] : const [],
         likeCount: 0,
         isLiked: false,
