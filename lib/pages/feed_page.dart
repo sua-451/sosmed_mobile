@@ -18,7 +18,6 @@ class _FeedPageState extends State<FeedPage> {
   final _service = FeedService();
   List<PostFeed> _posts = [];
   bool _loading = true;
-  bool _isGridMode = false;
 
   @override
   void initState() {
@@ -55,19 +54,10 @@ class _FeedPageState extends State<FeedPage> {
 
   @override
   Widget build(BuildContext context) {
-    final displayedPosts = _isGridMode
-        ? _posts.where((p) => p.imageUrls.isNotEmpty).toList()
-        : _posts;
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Feed'),
         actions: [
-          IconButton(
-            tooltip: _isGridMode ? 'Tampilan List' : 'Tampilan Galeri',
-            icon: Icon(_isGridMode ? Icons.view_list : Icons.grid_view),
-            onPressed: () => setState(() => _isGridMode = !_isGridMode),
-          ),
           IconButton(
             tooltip: 'Keluar',
             icon: const Icon(Icons.logout),
@@ -90,9 +80,7 @@ class _FeedPageState extends State<FeedPage> {
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
               onRefresh: () async => _loadTimeline(),
-              child: _isGridMode
-                  ? _buildGridView(displayedPosts)
-                  : _buildListView(displayedPosts),
+              child: _buildListView(_posts),
             ),
     );
   }
@@ -176,31 +164,6 @@ class _FeedPageState extends State<FeedPage> {
                 ],
               ),
             ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildGridView(List<PostFeed> posts) {
-    if (posts.isEmpty) {
-      return const Center(child: Text('Tidak ada post dengan gambar.'));
-    }
-    return GridView.builder(
-      padding: const EdgeInsets.all(8),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 8,
-        mainAxisSpacing: 8,
-      ),
-      itemCount: posts.length,
-      itemBuilder: (context, index) {
-        final post = posts[index];
-        return GestureDetector(
-          onTap: () => _openDetail(post),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: _buildPostImage(post.imageUrls.first, cacheWidth: 500),
           ),
         );
       },
